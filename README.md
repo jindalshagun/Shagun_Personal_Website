@@ -30,4 +30,5 @@ old links keep working. GitHub Pages cannot do real redirects.
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. Paths are root-relative (`/assets/...`), so serve from the repo root.
+Then open http://localhost:8000. You can also double-click any `index.html`: paths are relative, and
+`assets/js/local-links.js` makes folder links work when a page is opened from disk.
