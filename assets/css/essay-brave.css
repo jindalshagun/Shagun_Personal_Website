@@ -1,0 +1,302 @@
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    body {
+        background-color: #f8f8f8;
+        color: #333333;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .container {
+        width: 70%;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Header Styles */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2rem 0 1rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #333333;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+    }
+
+    .logo .dot {
+        color: #c64b8c;
+        margin-left: 2px;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: #666666;
+        font-size: 0.9rem;
+        transition: color 0.3s ease;
+        font-weight: 500;
+    }
+
+    nav ul li a:hover {
+        color: #c64b8c;
+    }
+
+    /* Blog Post Styles */
+    .blog-post {
+        background-color: white;
+        padding: 2rem 5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-top: 1.5rem;
+    }
+
+    .post-title {
+        color: #c64b8c;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .post-meta {
+        display: flex;
+        justify-content: space-between;
+        color: #666;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .post-content {
+        margin-bottom: 1.5rem;
+        text-align: justify;
+    }
+
+    .post-content p {
+        margin-bottom: 1rem;
+    }
+
+    .post-content h3 {
+        color: #333;
+        margin: 1.25rem 0 0.75rem;
+        font-size: 1.1rem; /* Reduced from 1.4rem to match text better */
+        font-weight: 600;
+    }
+
+    .tags {
+        display: flex;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+    }
+
+    .tag {
+        background-color: #f0f0f0;
+        color: #666;
+        padding: 0.3rem 0.7rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .back-link {
+        display: inline-block;
+        color: #c64b8c;
+        text-decoration: none;
+        margin-top: 1rem;
+        font-weight: 600;
+    }
+    
+    .image-container {
+        display: flex;
+        justify-content: center;
+        margin: 1.5rem 0;
+        gap: 1.5rem;
+    }
+    
+    .image-container img {
+        border-radius: 8px;
+        width: 39%;
+        height: 300px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .image-container img:hover {
+        transform: scale(1.03);
+    }
+
+    /* Mobile first approach - Mobile Styles (base) */
+    @media screen and (max-width: 480px) {
+        .container {
+            width: 100%;
+            padding: 0 15px;
+        }
+        
+        header {
+            padding: 1.5rem 0 0.75rem;
+            margin-top: 0.5rem;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+        }
+        
+        .blog-post {
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .post-title {
+            font-size: 1.3rem;
+        }
+        
+        .post-meta {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        nav ul {
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+        
+        nav ul li a {
+            font-size: 0.8rem;
+        }
+        
+        .image-container {
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            margin-bottom: 1rem;
+            object-fit: contain;
+        }
+        
+        .post-content h3 {
+            font-size: 1rem;
+            margin: 1rem 0 0.5rem;
+        }
+        
+        /* Optional: For even smaller phones */
+        @media screen and (max-width: 320px) {
+            .blog-post {
+                padding: 1rem;
+            }
+            
+            .post-title {
+                font-size: 1.2rem;
+            }
+        }
+    }
+
+    /* Small tablets */
+    @media screen and (min-width: 481px) and (max-width: 768px) {
+        .container {
+            width: 95%;
+            padding: 0 15px;
+        }
+        
+        header {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .post-title {
+            font-size: 1.4rem;
+        }
+
+        .blog-post {
+            padding: 1.75rem 2.5rem;
+        }
+        
+        .image-container {
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .image-container img {
+            width: 85%;
+            height: auto;
+            object-fit: contain;
+        }
+        
+        .post-content h3 {
+            font-size: 1.05rem;
+        }
+    }
+
+    /* Large tablets and small desktops */
+    @media screen and (min-width: 769px) and (max-width: 1024px) {
+        .container {
+            width: 85%;
+        }
+        
+        .blog-post {
+            padding: 2rem 3rem;
+        }
+        
+        .image-container img {
+            width: 45%;
+            height: auto;
+            max-height: 280px;
+        }
+    }
+
+    /* Regular desktops */
+    @media screen and (min-width: 1025px) and (max-width: 1599px) {
+        /* Desktop styling if needed */
+    }
+
+    /* Very large screens */
+    @media screen and (min-width: 1600px) {
+        .container {
+            max-width: 1200px;
+        }
+        
+        .post-title {
+            font-size: 1.6rem;
+        }
+        
+        .image-container img {
+            height: auto;
+            max-height: 320px;
+        }
+    }
