@@ -1,0 +1,298 @@
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    body {
+        background-color: #f8f8f8;
+        color: #333333;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .container {
+        width: 85%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Header Styles - Matched with values page */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2.5rem 0 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .logo {
+        font-size: 2.2rem; /* Updated to match values page */
+        font-weight: 600;
+        color: #333333;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+    }
+
+    .logo .dot {
+        color: #c64b8c;
+        margin-left: 2px;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: #666666;
+        font-size: 1.2rem; /* Updated to match values page */
+        transition: color 0.3s ease;
+        font-weight: 500;
+    }
+
+    nav ul li a:hover {
+        color: #c64b8c;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+        margin-left: auto; /* Move to extreme right */
+    }
+
+    .mobile-menu-btn span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px 0;
+        background-color: #333;
+        border-radius: 3px;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-nav {
+        display: none;
+        position: absolute;
+        top: 80px;
+        right: 20px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 100;
+        overflow: hidden;
+        width: 180px;
+    }
+
+    .mobile-nav.active {
+        display: block;
+    }
+
+    .mobile-nav ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .mobile-nav ul li {
+        width: 100%;
+    }
+
+    .mobile-nav ul li a {
+        display: block;
+        padding: 14px 20px;
+        border-bottom: 1px solid #f0f0f0;
+        color: #333333;
+        font-weight: 500;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        transition: background-color 0.2s ease;
+        text-decoration: none;
+    }
+    
+    .mobile-nav ul li a:hover {
+        background-color: #f5f5f5;
+    }
+    
+    .mobile-nav ul li a.active {
+        text-decoration: underline;
+        font-weight: 600;
+    }
+
+    /* Career Page Specific Styles - Updated to match values page */
+    .content-section {
+        background-color: white;
+        padding: 2.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .content-section p {
+        text-align: justify;
+    }
+
+    .section-title {
+        color: #c64b8c;
+        font-size: 1.8rem; /* Updated to match values-title */
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+    }
+    
+    .section-title .icon {
+        margin-right: 0.5rem;
+    }
+
+    /* Experience items updated to match value-item */
+    .experience-item {
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        transition: background-color 0.3s ease;
+        margin-left: 1rem;
+        margin-right: 1rem;
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .experience-item:hover {
+        background-color: #f0f0f0;
+    }
+
+    /* Updated styles for company logos */
+    .experience-logo {
+        flex: 0 0 50px;
+        height: 50px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #eee;
+    }
+
+    .experience-logo img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .experience-content {
+        flex-grow: 1;
+    }
+
+    .experience-name {
+        color: #333;
+        font-size: 1.5rem; /* Updated to match value-name */
+        font-weight: 600;
+        margin-bottom: 0.4rem; /* Match value-header margin */
+    }
+
+    .experience-description {
+        color: #666;
+        font-size: 1.2rem; /* Updated to match value-description */
+        padding-right: 1.5rem; /* Added padding to match value-description */
+        text-align: justify;
+    }
+
+    /* Responsive Adjustments */
+    @media screen and (max-width: 768px) {
+        .container {
+            width: 95%;
+            padding: 0 10px;
+        }
+
+        header {
+            flex-wrap: nowrap;
+            justify-content: space-between;
+        }
+
+        .logo {
+            white-space: nowrap;
+            font-size: 1.8rem;
+        }
+        
+        .experience-item {
+            flex-direction: row;
+            align-items: flex-start;
+            margin-left: 0;
+            margin-right: 0;
+            padding: 1.2rem 1.4rem;
+        }
+
+        .experience-logo {
+            flex: 0 0 45px;
+            height: 45px;
+            min-width: 45px; /* Ensure consistent width */
+        }
+        
+        .experience-name {
+            font-size: 1.1rem; /* Match value-name mobile size */
+            white-space: normal;
+        }
+
+        /* MODIFIED: Remove text justification for mobile */
+        .content-section p {
+            text-align: left;
+            font-size: 1rem;
+        }
+        
+        .experience-description {
+            text-align: left;
+            font-size: 1rem;
+            padding-right: 0.5rem;
+        }
+
+        .content-section {
+            padding: 1.8rem;
+            margin-left: -10px;
+            margin-right: -10px;
+            width: calc(100% + 20px);
+            border-radius: 8px;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+        }
+        
+        /* Show mobile menu button and hide regular nav */
+        .mobile-menu-btn {
+            display: block;
+        }
+        
+        nav ul {
+            display: none;
+        }
+    }
+
+    @media screen and (max-width: 1024px) {
+        .container {
+            width: 85%;
+        }
+        
+        nav ul {
+            gap: 1.2rem;
+        }
+    }
