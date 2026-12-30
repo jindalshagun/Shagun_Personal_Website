@@ -6,8 +6,8 @@
     }
 
     body {
-        background-color: #f8f8f8;
-        color: #333333;
+        background-color: var(--bg);
+        color: var(--ink);
         font-size: 16px;
         line-height: 1.7;
     }
@@ -32,14 +32,14 @@
     .logo {
         font-size: 1.8rem;
         font-weight: 600;
-        color: #333333;
+        color: var(--ink);
         text-decoration: none;
         display: flex;
         align-items: center;
     }
 
     .logo .dot {
-        color: #c64b8c;
+        color: var(--accent);
         margin-left: 2px;
     }
 
@@ -58,14 +58,14 @@
 
     nav ul li a {
         text-decoration: none;
-        color: #666666;
+        color: var(--muted);
         font-size: 0.9rem;
         transition: color 0.3s ease;
         font-weight: 500;
     }
 
     nav ul li a:hover {
-        color: #c64b8c;
+        color: var(--accent);
     }
 
     /* Mobile menu icon */
@@ -77,14 +77,14 @@
     .menu-icon div {
         width: 25px;
         height: 3px;
-        background-color: #333;
+        background-color: var(--ink);
         margin: 5px 0;
         transition: 0.4s;
     }
 
     /* Blog Post Styles */
     .blog-post {
-        background-color: white;
+        background-color: var(--surface);
         padding: 2rem 5rem;
         border-radius: 12px;
         box-shadow: 0 4px 15px rgba(0,0,0,0.05);
@@ -92,7 +92,7 @@
     }
 
     .post-title {
-        color: #c64b8c;
+        color: var(--accent);
         font-size: 1.5rem;
         margin-bottom: 1rem;
         font-weight: 600;
@@ -102,7 +102,7 @@
     .post-meta {
         display: flex;
         justify-content: space-between;
-        color: #666;
+        color: var(--muted);
         margin-bottom: 1.5rem;
         font-size: 0.9rem;
     }
@@ -117,7 +117,7 @@
     }
 
     .post-content h3 {
-        color: #333;
+        color: var(--ink);
         margin: 1.25rem 0 0.75rem;
         font-size: 1.4rem;
     }
@@ -129,8 +129,8 @@
     }
 
     .tag {
-        background-color: #f0f0f0;
-        color: #666;
+        background-color: var(--line-soft);
+        color: var(--muted);
         padding: 0.3rem 0.7rem;
         border-radius: 20px;
         font-size: 0.8rem;
@@ -139,7 +139,7 @@
 
     .back-link {
         display: inline-block;
-        color: #c64b8c;
+        color: var(--accent);
         text-decoration: none;
         margin-top: 1rem;
         font-weight: 600;
@@ -176,7 +176,7 @@
     .photo-item p {
         margin-top: 0.5rem;
         font-size: 0.85rem;
-        color: #555;
+        color: var(--muted);
     }
 
     /* Responsive Adjustments */
@@ -267,7 +267,7 @@
             top: 80px;
             left: 0;
             width: 100%;
-            background: white;
+            background: var(--surface);
             padding: 1rem;
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
             z-index: 100;

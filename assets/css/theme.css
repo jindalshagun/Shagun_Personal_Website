@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Shared theme. Loaded AFTER each page's own stylesheet.
+   Page CSS uses the variables below, so changing a color here changes the site.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    /* Palette: warm paper, soft ink, one rosewood accent */
+    --bg: #f6f1e9;
+    --bg-soft: #efe8dc;
+    --surface: #fffdf9;
+    --ink: #1f1b18;
+    --muted: #5d554c;
+    --accent: #8c3a5e;
+    --accent-deep: #6e2c4a;
+    --accent-wash: #f4e7ed;
+    --line: #dcd1c1;
+    --line-soft: #e9e0d3;
+
+    /* Type */
+    --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+    --sans: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
+    /* Shape */
+    --radius: 4px;
+    --shadow: 0 1px 2px rgba(31, 27, 24, 0.04), 0 8px 24px rgba(31, 27, 24, 0.05);
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { font-family: var(--sans); }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent-wash); color: var(--accent-deep); }
+
+a { text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* ---- Headings: serif ---- */
+h1, h2, h3, h4, h5, h6,
+.logo, .logo *, .hero-title, .section-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+}
+
+h1, .hero-title { line-height: 1.15; }
+h2, .section-title { line-height: 1.2; }
+
+.hero-title { font-size: 2.7rem; color: var(--ink); font-weight: 500; }
+.section-title { font-size: 2.2rem; color: var(--ink); }
+
+/* ---- Body copy: left-aligned, calmer, more readable ---- */
+body p,
+body [class*="text"],
+body [class*="excerpt"],
+body [class*="intro"] {
+    text-align: left;
+}
+
+.hero-text, .full-bio-text { font-size: 1.08rem; line-height: 1.75; color: var(--muted); }
+strong { color: var(--ink); font-weight: 600; }
+
+/* ---- Header & nav ---- */
+header { padding-top: 2rem; }
+
+.logo { font-size: 2rem; font-weight: 600; color: var(--ink); letter-spacing: 0; }
+.logo .dot { color: var(--accent); }
+
+nav ul { gap: 2.2rem; }
+nav ul li a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+nav ul li a:hover { color: var(--accent); }
+nav ul li a.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+.navbar-divider, .section-divider { background-color: var(--line); height: 1px; }
+
+/* ---- Surfaces ---- */
+.content-box {
+    background-color: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 3.2rem 3.4rem;
+}
+
+.hero-image {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* ---- Cards (thoughts, values, etc.) ---- */
+[class*="-card"], [class$="-box"]:not(.content-box) {
+    border-radius: var(--radius);
+}
+
+.thought-card {
+    background-color: var(--surface);
+    border: 1px solid var(--line-soft);
+    box-shadow: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.thought-card:hover {
+    border-color: var(--line);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+.thought-title { font-size: 1.55rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
+.thought-date {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.read-more { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+
+/* ---- Buttons ---- */
+.cta-button, button[type="submit"], .btn {
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+}
+
+/* ---- Mobile menu ---- */
+.mobile-menu-btn span { background-color: var(--ink); height: 2px; border-radius: 0; }
+.mobile-nav { border-radius: var(--radius); background-color: var(--surface); border: 1px solid var(--line-soft); }
+.mobile-nav ul li a { font-size: 0.75rem; letter-spacing: 0.14em; }
+
+/* ---- Responsive ---- */
+@media screen and (max-width: 768px) {
+    body { font-size: 16px; }
+    .hero-title { font-size: 2rem; }
+    .section-title { font-size: 1.8rem; }
+    .logo { font-size: 1.7rem; }
+    .hero-text, .full-bio-text { font-size: 1rem; }
+    .content-box { padding: 1.8rem 1.4rem; }
+}
+
+/* ---- Page containers & page titles (shared across sections) ---- */
+.content-section, .values-content, .contact-content, .thoughts-content, .blog-post {
+    background-color: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 3rem 3.4rem;
+}
+
+.thoughts-title, .values-title, .contact-title, .about-title, .post-title {
+    font-size: 2.6rem;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1.4rem;
+}
+.thought-title { font-size: 1.7rem; }
+.tag { border-radius: 2px; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.7rem; }
+.thought-card { border-radius: var(--radius); }
+
+@media screen and (max-width: 768px) {
+    .content-section, .values-content, .contact-content, .thoughts-content, .blog-post {
+        padding: 1.8rem 1.4rem;
+    }
+    .thoughts-title, .values-title, .contact-title, .about-title, .post-title { font-size: 2rem; }
+    .thought-title { font-size: 1.4rem; }
+}
+
+/* ---- Essay body ---- */
+.post-content p { font-size: 1.05rem; line-height: 1.8; color: var(--ink); margin-bottom: 1.3rem; }
+.post-content h3 { font-size: 1.7rem; font-weight: 600; margin: 2.2rem 0 0.8rem; color: var(--ink); }
+.post-meta, .post-date { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }

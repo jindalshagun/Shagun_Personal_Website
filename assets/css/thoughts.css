@@ -6,8 +6,8 @@
     }
 
     body {
-        background-color: #f8f8f8;
-        color: #333333;
+        background-color: var(--bg);
+        color: var(--ink);
         font-size: 15px;
         line-height: 1.6;
     }
@@ -31,14 +31,14 @@
     .logo {
         font-size: 2.2rem;
         font-weight: 600;
-        color: #333333;
+        color: var(--ink);
         text-decoration: none;
         display: flex;
         align-items: center;
     }
 
     .logo .dot {
-        color: #c64b8c;
+        color: var(--accent);
         margin-left: 2px;
     }
 
@@ -56,14 +56,14 @@
 
     nav ul li a {
         text-decoration: none;
-        color: #666666;
+        color: var(--muted);
         font-size: 1.2rem;
         transition: color 0.3s ease;
         font-weight: 500;
     }
 
     nav ul li a:hover {
-        color: #c64b8c;
+        color: var(--accent);
     }
 
     /* Mobile Menu */
@@ -81,7 +81,7 @@
         width: 25px;
         height: 3px;
         margin: 5px 0;
-        background-color: #333;
+        background-color: var(--ink);
         border-radius: 3px;
         transition: all 0.3s ease;
     }
@@ -91,7 +91,7 @@
         position: absolute;
         top: 80px;
         right: 20px;
-        background-color: white;
+        background-color: var(--surface);
         border-radius: 8px;
         box-shadow: 0 4px 15px rgba(0,0,0,0.15);
         z-index: 100;
@@ -116,8 +116,8 @@
     .mobile-nav ul li a {
         display: block;
         padding: 14px 20px;
-        border-bottom: 1px solid #f0f0f0;
-        color: #333333;
+        border-bottom: 1px solid var(--line-soft);
+        color: var(--ink);
         font-weight: 500;
         text-transform: uppercase;
         font-size: 0.85rem;
@@ -127,7 +127,7 @@
     }
     
     .mobile-nav ul li a:hover {
-        background-color: #f5f5f5;
+        background-color: var(--bg-soft);
     }
     
     .mobile-nav ul li a.active {
@@ -137,7 +137,7 @@
 
     /* Thoughts Page Specific Styles */
     .thoughts-content {
-        background-color: white;
+        background-color: var(--surface);
         padding: 2.5rem;
         border-radius: 12px;
         box-shadow: 0 4px 15px rgba(0,0,0,0.05);
@@ -145,14 +145,14 @@
     }
 
     .thoughts-title {
-        color: #c64b8c;
+        color: var(--accent);
         font-size: 1.8rem;
         margin-bottom: 1.5rem;
         font-weight: 600;
     }
 
     .thoughts-intro {
-        color: #666;
+        color: var(--muted);
         margin-bottom: 1.2rem;
         line-height: 1.6;
         text-align: justify;
@@ -162,7 +162,7 @@
     }
 
     .thought-card {
-        background-color: #f9f9f9;
+        background-color: var(--bg-soft);
         border-radius: 12px;
         margin-bottom: 1rem;
         padding: 1.2rem 1.8rem;
@@ -172,7 +172,7 @@
     }
 
     .thought-card:hover {
-        background-color: #f0f0f0;
+        background-color: var(--line-soft);
     }
 
     .thought-header {
@@ -182,19 +182,19 @@
     }
 
     .thought-title {
-        color: #333;
+        color: var(--ink);
         font-size: 1.5rem;
         font-weight: 600;
         margin-bottom: 0.3rem;
     }
 
     .thought-date {
-        color: #666;
+        color: var(--muted);
         font-size: 1.2rem;
     }
 
     .thought-excerpt {
-        color: #666;
+        color: var(--muted);
         margin-bottom: 0.5rem;
         font-size: 1.2rem;
     }
@@ -205,8 +205,8 @@
     }
 
     .tag {
-        background-color: #f0f0f0;
-        color: #666;
+        background-color: var(--line-soft);
+        color: var(--muted);
         padding: 0.3rem 0.7rem;
         border-radius: 20px;
         font-size: 0.8rem;
@@ -214,7 +214,7 @@
 
     .read-more {
         display: inline-block;
-        color: #c64b8c;
+        color: var(--accent);
         text-decoration: none;
         font-weight: 600;
         transition: color 0.3s ease;
@@ -222,7 +222,7 @@
     }
 
     .read-more:hover {
-        color: #a03a70;
+        color: var(--accent-deep);
     }
 
     /* Responsive Adjustments */
