@@ -309,3 +309,9 @@
             height: 260px;
         }
     }
+
+/* 8 photos: even 4 x 2 grid on laptops */
+@media screen and (min-width: 769px) {
+    .image-grid { grid-template-columns: repeat(4, 1fr); }
+    .image-grid img { height: 200px; }
+}
