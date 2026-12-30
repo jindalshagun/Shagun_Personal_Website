@@ -7,8 +7,8 @@
     }
 
     body {
-        background-color: #f8f8f8; /* Slightly lighter grey */
-        color: #333333;
+        background-color: var(--bg); /* Slightly lighter grey */
+        color: var(--ink);
         font-size: 15px;
         line-height: 1.6;
     }
@@ -37,14 +37,14 @@
     .logo {
         font-size: 2.2rem; /* Increased to match values page */
         font-weight: 600;
-        color: #333333;
+        color: var(--ink);
         text-decoration: none;
         display: flex;
         align-items: center;
     }
 
     .logo .dot {
-        color: #c64b8c;
+        color: var(--accent);
         margin-left: 2px;
     }
 
@@ -62,14 +62,14 @@
 
     nav ul li a {
         text-decoration: none;
-        color: #666666;
+        color: var(--muted);
         font-size: 1.2rem; /* Increased to match values page */
         transition: color 0.3s ease;
         font-weight: 500;
     }
 
     nav ul li a:hover {
-        color: #c64b8c;
+        color: var(--accent);
     }
 
     /* Mobile Menu Styles */
@@ -87,7 +87,7 @@
         width: 25px;
         height: 3px;
         margin: 5px 0;
-        background-color: #333;
+        background-color: var(--ink);
         border-radius: 3px;
         transition: all 0.3s ease;
     }
@@ -97,7 +97,7 @@
         position: absolute;
         top: 80px;
         right: 20px;
-        background-color: white;
+        background-color: var(--surface);
         border-radius: 8px;
         box-shadow: 0 4px 15px rgba(0,0,0,0.15);
         z-index: 100;
@@ -122,8 +122,8 @@
     .mobile-nav ul li a {
         display: block;
         padding: 14px 20px;
-        border-bottom: 1px solid #f0f0f0;
-        color: #333333;
+        border-bottom: 1px solid var(--line-soft);
+        color: var(--ink);
         font-weight: 500;
         text-transform: uppercase;
         font-size: 0.85rem;
@@ -133,7 +133,7 @@
     }
     
     .mobile-nav ul li a:hover {
-        background-color: #f5f5f5;
+        background-color: var(--bg-soft);
     }
     
     .mobile-nav ul li a.active {
@@ -143,7 +143,7 @@
 
     /* === CONTENT BOXES === */
     .content-box {
-        background-color: white;
+        background-color: var(--surface);
         padding: 3rem;
         border-radius: 15px;
         box-shadow: 0 4px 15px rgba(0,0,0,0.05);
@@ -185,7 +185,7 @@
     }
 
     .hero-title {
-        color: #c64b8c;
+        color: var(--accent);
         font-size: 1.8rem; /* Increased for better alignment */
         font-weight: 600;
         margin-bottom: 1.5rem;
@@ -193,7 +193,7 @@
     }
 
     .hero-text {
-        color: #666;
+        color: var(--muted);
         font-size: 1.2rem; /* Increased for better readability */
         line-height: 1.6;
         margin-bottom: 1.9rem;
@@ -205,7 +205,7 @@
         position: relative;
         text-decoration: none;
         font-weight: 600;
-        color: #333;
+        color: var(--ink);
     }
 
     .highlight-underline::after {
@@ -215,7 +215,7 @@
         height: 2px;
         bottom: -2px;
         left: 0;
-        background: linear-gradient(90deg, transparent, #c64b8c, transparent);
+        background: linear-gradient(90deg, transparent, var(--accent), transparent);
         transform: scaleX(1);
         transition: all 0.3s ease;
     }
@@ -237,20 +237,20 @@
         align-items: center;
         gap: 0.2rem;
         padding: 0.6rem 1rem;
-        background-color: white;
-        color: #666666;
+        background-color: var(--surface);
+        color: var(--muted);
         text-decoration: none;
         font-weight: 500;
         border-radius: 15px;
         transition: all 0.3s ease;
-        border: 2px solid #928d8d;
+        border: 2px solid var(--line);
         text-align: center;
         font-size: 0.9rem;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
     }
 
     .cta-button:hover {
-        background-color: #fdf5f9;
+        background-color: var(--accent-wash);
         transform: translateY(-2px);
         box-shadow: 0 6px 15px rgba(198, 75, 140, 0.15);
     }
@@ -263,7 +263,7 @@
     /* === SECTION DIVIDER === */
     .section-divider {
         height: 1px;
-        background-color: #ddd;
+        background-color: var(--line);
         margin: 2rem 0;
         width: 100%;
     }
@@ -271,7 +271,7 @@
     /* New navbar divider */
     .navbar-divider {
         height: 1px;
-        background-color: #ddd;
+        background-color: var(--line);
         margin: 0.5rem 0 0 0;
         width: 100%;
     }
@@ -283,13 +283,13 @@
 
     .section-title {
         font-size: 1.8rem; /* Increased to match design */
-        color: #c64b8c; /* Changed to pink as requested */
+        color: var(--accent); /* Changed to pink as requested */
         margin-bottom: 1.5rem;
         font-weight: 600;
     }
 
     .full-bio-text {
-        color: #666;
+        color: var(--muted);
         font-size: 1.2rem; /* Increased for better readability */
         line-height: 1.6;
         margin-bottom: 1.2rem;

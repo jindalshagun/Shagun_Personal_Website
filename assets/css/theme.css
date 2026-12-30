@@ -1,0 +1,366 @@
+/* ==========================================================================
+   Shared theme. Loaded AFTER each page's own stylesheet.
+   Page CSS uses the variables below, so changing a color here changes the site.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    /* Palette: warm paper, soft ink, one rosewood accent */
+    --bg: #f6f1e9;
+    --bg-soft: #efe8dc;
+    --surface: #fffdf9;
+    --ink: #1f1b18;
+    --muted: #5d554c;
+    --accent: #8c3a5e;
+    --accent-deep: #6e2c4a;
+    --accent-wash: #f4e7ed;
+    --line: #dcd1c1;
+    --line-soft: #e9e0d3;
+
+    /* Type */
+    --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+    --sans: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
+    /* Shape */
+    --radius: 4px;
+    --shadow: 0 1px 2px rgba(31, 27, 24, 0.04), 0 8px 24px rgba(31, 27, 24, 0.05);
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { font-family: var(--sans); }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent-wash); color: var(--accent-deep); }
+
+a { text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* ---- Headings: serif ---- */
+h1, h2, h3, h4, h5, h6,
+.logo, .logo *, .hero-title, .section-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+}
+
+h1, .hero-title { line-height: 1.15; }
+h2, .section-title { line-height: 1.2; }
+
+.hero-title { font-size: 2.7rem; color: var(--ink); font-weight: 500; }
+.section-title { font-size: 2.2rem; color: var(--ink); }
+
+/* ---- Body copy: left-aligned, calmer, more readable ---- */
+body p,
+body [class*="text"],
+body [class*="excerpt"],
+body [class*="intro"] {
+    text-align: left;
+}
+
+.hero-text, .full-bio-text { font-size: 1.08rem; line-height: 1.75; color: var(--muted); }
+strong { color: var(--ink); font-weight: 600; }
+
+/* ---- Header & nav ---- */
+header { padding-top: 2rem; }
+
+.logo { font-size: 2rem; font-weight: 600; color: var(--ink); letter-spacing: 0; }
+.logo .dot { color: var(--accent); }
+
+nav ul { gap: 2.2rem; }
+nav ul li a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+nav ul li a:hover { color: var(--accent); }
+nav ul li a.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+.navbar-divider, .section-divider { background-color: var(--line); height: 1px; }
+
+/* ---- Surfaces ---- */
+.content-box {
+    background-color: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 3.2rem 3.4rem;
+}
+
+.hero-image {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* ---- Cards (thoughts, values, etc.) ---- */
+[class*="-card"], [class$="-box"]:not(.content-box) {
+    border-radius: var(--radius);
+}
+
+.thought-card {
+    background-color: var(--surface);
+    border: 1px solid var(--line-soft);
+    box-shadow: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.thought-card:hover {
+    border-color: var(--line);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+.thought-title { font-size: 1.55rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
+.thought-date {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.read-more { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+
+/* ---- Buttons ---- */
+.cta-button, button[type="submit"], .btn {
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+}
+
+/* ---- Mobile menu ---- */
+.mobile-menu-btn span { background-color: var(--ink); height: 2px; border-radius: 0; }
+.mobile-nav { border-radius: var(--radius); background-color: var(--surface); border: 1px solid var(--line-soft); }
+.mobile-nav ul li a { font-size: 0.75rem; letter-spacing: 0.14em; }
+
+/* ---- Responsive ---- */
+@media screen and (max-width: 768px) {
+    body { font-size: 16px; }
+    .hero-title { font-size: 2rem; }
+    .section-title { font-size: 1.8rem; }
+    .logo { font-size: 1.7rem; }
+    .hero-text, .full-bio-text { font-size: 1rem; }
+    .content-box { padding: 1.8rem 1.4rem; }
+}
+
+/* ---- Page containers & page titles (shared across sections) ---- */
+.content-section, .values-content, .contact-content, .thoughts-content, .blog-post {
+    background-color: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 3rem 3.4rem;
+}
+
+.thoughts-title, .values-title, .contact-title, .about-title, .post-title {
+    font-size: 2.6rem;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1.4rem;
+}
+.thought-title { font-size: 1.7rem; }
+.tag { border-radius: 2px; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.7rem; }
+.thought-card { border-radius: var(--radius); }
+
+@media screen and (max-width: 768px) {
+    .content-section, .values-content, .contact-content, .thoughts-content, .blog-post {
+        padding: 1.8rem 1.4rem;
+    }
+    .thoughts-title, .values-title, .contact-title, .about-title, .post-title { font-size: 2rem; }
+    .thought-title { font-size: 1.4rem; }
+}
+
+/* ---- Essay body ---- */
+.post-content p { font-size: 1.05rem; line-height: 1.8; color: var(--ink); margin-bottom: 1.3rem; }
+.post-content h3 { font-size: 1.7rem; font-weight: 600; margin: 2.2rem 0 0.8rem; color: var(--ink); }
+.post-meta, .post-date { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+/* Text monogram used where a logo image is not available yet */
+.logo-mono { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--accent); letter-spacing: 0.02em; }
+
+/* Values: numerals instead of emoji */
+.value-icon { font-family: var(--serif); font-weight: 600; font-size: 1.7rem; color: var(--accent); min-width: 2.4rem; margin-right: 0.6rem; }
+.value-icon { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+.value-name { font-family: var(--serif); font-size: 1.7rem; font-weight: 600; line-height: 1.2; }
+.value-description { font-size: 1rem; line-height: 1.75; }
+@media screen and (max-width: 768px) { .value-name { font-size: 1.35rem; } }
+body [class*="description"] { text-align: left; }
+
+/* Values: tap-to-open on phones only (native <details>); always open on larger screens */
+.value-item summary { list-style: none; }
+.value-item summary::-webkit-details-marker { display: none; }
+@media screen and (max-width: 768px) {
+    .value-item summary { cursor: pointer; }
+    .value-item summary::after {
+        content: '';
+        margin-left: auto;
+        width: 0.55rem; height: 0.55rem;
+        border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent);
+        transform: rotate(45deg);
+        margin-top: -4px;
+        transition: transform 0.25s ease;
+        flex: 0 0 auto;
+    }
+    .value-item details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+    .value-item details[open] summary { margin-bottom: 0.6rem; }
+}
+@media screen and (max-width: 768px) {
+    .value-item .value-description { padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0; }
+    .value-icon { min-width: 2rem; margin-right: 0.4rem; }
+}
+
+
+/* ==========================================================================
+   UNIFIED LAYOUT & TYPE SCALE (keeps every page consistent)
+   ========================================================================== */
+html { font-size: 16px; }
+body { font-size: 16px; line-height: 1.7; }
+
+/* One page width everywhere; the header lines up on every page */
+.container { width: auto; max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+
+header {
+    margin-top: 0;
+    padding: 1.75rem 0 1.25rem;
+    border-bottom: 1px solid var(--line);
+}
+.navbar-divider { display: none; }
+.logo { font-size: 1.9rem; }
+.mobile-nav { top: 5rem; right: 2rem; }
+
+/* One box style everywhere */
+.content-box, .content-section, .values-content, .contact-content, .thoughts-content, .blog-post {
+    margin: 2rem 0;
+    width: auto;
+    padding: 2.75rem 3rem;
+}
+.blog-post { max-width: 800px; margin-left: auto; margin-right: auto; }
+
+/* One heading scale */
+.hero-title { font-size: 2.6rem; }
+.section-title, .thoughts-title, .values-title, .contact-title, .about-title, .post-title { font-size: 2.3rem; }
+.experience-name, .value-name, .thought-title { font-size: 1.5rem; }
+
+/* One body text size */
+body p { font-size: 1.0625rem; line-height: 1.75; }
+.hero-text, .full-bio-text, .value-description, .experience-description,
+.thoughts-intro, .thought-excerpt, .post-content p { font-size: 1.0625rem; line-height: 1.75; }
+.contact-link { font-size: 1.0625rem; }
+
+/* Alignment: left by default, justified for long paragraphs on wide screens */
+body p, body p[class] { text-align: left; }
+@media screen and (min-width: 769px) {
+    body p.hero-text, body p.full-bio-text, body p.value-description,
+    body p.thoughts-intro, body .post-content p {
+        text-align: justify;
+        hyphens: manual;
+        -webkit-hyphens: manual;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    html, body { font-size: 16px; }
+    .container { padding: 0 1.25rem; }
+    header { padding: 1.25rem 0 1rem; }
+    .logo { font-size: 1.6rem; }
+    .mobile-nav { top: 4rem; right: 1.25rem; }
+    .content-box, .content-section, .values-content, .contact-content, .thoughts-content, .blog-post {
+        margin: 1.25rem 0;
+        padding: 1.5rem 1.25rem;
+        width: auto;
+    }
+    .hero-title { font-size: 1.9rem; }
+    .section-title, .thoughts-title, .values-title, .contact-title, .about-title, .post-title { font-size: 1.8rem; }
+    .experience-name, .value-name, .thought-title { font-size: 1.25rem; }
+    body p, .hero-text, .full-bio-text, .value-description, .experience-description,
+    .thoughts-intro, .thought-excerpt, .post-content p { font-size: 1rem; }
+}
+
+/* Align all content with the page title's left edge */
+.thoughts-intro, .values-intro, .value-description, .experience-description { padding-left: 0; padding-right: 0; }
+.thought-card, .value-item, .experience-item { margin-left: 0; margin-right: 0; }
+.value-description, .experience-description { margin-left: 0; }
+.contact-item { margin-left: 0; margin-right: 0; padding: 1rem 1.25rem; }
+.contact-item, .contact-item a, .contact-text, .contact-text a { font-size: 1.0625rem; }
+.contact-icon img { width: 26px; height: 26px; }
+@media screen and (max-width: 768px) { .contact-item, .contact-item a, .contact-text, .contact-text a { font-size: 1rem; } }
+.contact-info { padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0; }
+.thoughts-intro + .thoughts-intro { margin-top: 0; }
+
+/* Home hero: intro text beside the photo */
+.hero { align-items: center; }
+.hero-content { padding-top: 0; }
+.hero-content .hero-text { text-align: left; margin-bottom: 1.1rem; color: var(--ink); }
+.hero-content .hero-text a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
+}
+.hero-content .hero-text a:hover { color: var(--accent); }
+@media screen and (min-width: 769px) { body .hero-content p.hero-text { text-align: left; } }
+.hero { align-items: flex-start; } .hero-content .hero-title { margin-top: -0.35rem; }
+
+
+/* ==========================================================================
+   Round 3: bolder headings, bolder name + visible pink dot, thoughts cards match
+   ========================================================================== */
+:root { --dot: #c64b8c; }
+
+h1, h2, h3, h4, h5, h6,
+.hero-title, .section-title, .thoughts-title, .values-title, .contact-title, .about-title, .post-title,
+.experience-name, .value-name, .thought-title, .post-content h3 {
+    font-weight: 700;
+}
+
+.logo, .logo * { font-weight: 700; }
+.logo .dot {
+    color: var(--dot);
+    font-size: 1.5em;
+    line-height: 0;
+    margin-left: 1px;
+    position: relative;
+    top: 0.04em;
+}
+
+/* Thoughts cards: same soft tinted box as Values and Career */
+.thought-card {
+    background-color: var(--bg-soft);
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+    transform: none;
+    transition: background-color 0.3s ease;
+}
+.thought-card:hover { background-color: var(--line-soft); box-shadow: none; transform: none; border: none; }
+
+/* Home text justified on larger screens */
+@media screen and (min-width: 769px) {
+    body .hero-content p.hero-text { text-align: justify; }
+}
+.value-name, .experience-name, .thought-title { letter-spacing: 0; }
+.logo .dot { font-size: 1.9em; top: -0.02em; margin-left: 2px; }
+.logo .dot { margin-left: -1px; top: -0.1em; }
+
+/* Round 4: smaller dot, more breathing room under the header on home */
+.logo .dot { font-size: 1.4em; top: -0.05em; margin-left: 0; }
+.hero { margin-top: 5rem; margin-bottom: 4rem; }
+@media screen and (max-width: 768px) { .hero { margin-top: 2.5rem; margin-bottom: 2rem; } }
