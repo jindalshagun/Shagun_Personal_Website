@@ -364,3 +364,12 @@ h1, h2, h3, h4, h5, h6,
 .logo .dot { font-size: 1.4em; top: -0.05em; margin-left: 0; }
 .hero { margin-top: 5rem; margin-bottom: 4rem; }
 @media screen and (max-width: 768px) { .hero { margin-top: 2.5rem; margin-bottom: 2rem; } }
+
+/* Phones: justify the long paragraphs too */
+@media screen and (max-width: 768px) {
+    body p.hero-text, body p.full-bio-text, body p.value-description,
+    body p.thoughts-intro, body .post-content p, body .hero-content p.hero-text {
+        text-align: justify;
+        text-justify: inter-word;
+    }
+}
